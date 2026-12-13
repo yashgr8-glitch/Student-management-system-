@@ -1,72 +1,47 @@
 # Student Record Management System
 
-A college-level full-stack project using **React + Vite** for the frontend, **C++ (Crow)** for the REST API, and **MySQL** for persistence. It also demonstrates DSA concepts: linear search and merge sort.
+A college full-stack project for managing student records and demonstrating linear search and merge sort.
 
 ## Features
 
-- List, search, sort, add, edit, and delete student records
-- Department relationships in MySQL
-- C++ REST API backed by MySQL Connector/C++
-- Linear-search and merge-sort implementations for DSA demonstration
-- React responsive dashboard UI
+- Add, edit, delete, search and sort student records.
+- Manage department relationships in MySQL.
+- Responsive dashboard backed by a C++ REST API.
 
-## Project Structure
+## Tech stack
 
-```text
-student-record-management-system/
-├── backend/
-│   ├── .env.example
-│   ├── CMakeLists.txt
-│   └── src/main.cpp
-├── database/schema.sql
-└── frontend/
-    ├── package.json
-    ├── vite.config.js
-    └── src/
-        ├── App.jsx
-        ├── main.jsx
-        └── styles.css
-```
+React, Vite, C++17, Crow, CMake and MySQL Connector/C++.
 
-## 1. Set up MySQL
+## Run locally
 
-Open MySQL Workbench and run `database/schema.sql`. It creates the `student_management` database, `departments` and `students` tables, and sample rows.
+1. Run `database/schema.sql` in MySQL.
+2. Install a C++17 compiler, CMake, Crow and MySQL Connector/C++.
+3. Copy `backend/.env.example` to `backend/.env` and export the database settings in your shell (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`). Do not commit credentials.
+4. Build and start the API:
 
-## 2. Build and run the C++ API
-
-Requirements: a C++17 compiler, CMake, Crow headers/dependencies, and MySQL Connector/C++ installed and discoverable by CMake.
-
-Copy `backend/.env.example` to `backend/.env` and adjust the local database settings. The current starter reads configuration from environment variables, so export the values in your terminal before launching the API (see the source for the supported variable names).
-
-Example build:
-
-```bash
+```sh
 cd backend
 cmake -S . -B build
 cmake --build build
 ./build/student_api
 ```
 
-If your system installs Crow or MySQL Connector/C++ in a custom location, adjust `CMakeLists.txt` accordingly. Do not commit passwords or real `.env` files.
+In another terminal, from the repository root:
 
-## 3. Run the React frontend
-
-```bash
+```sh
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The Vite configuration proxies API requests to the C++ service; keep the API running on the configured port.
+Open the URL printed by Vite. Keep the API running on the configured proxy port. Adjust CMake dependency paths if required.
 
-## API endpoints
+## API
 
-- `GET /api/health` — API/database health
-- `GET /api/students` — list students; supports search and sort query parameters
-- `POST /api/students` — add a student
-- `PUT /api/students/:id` — update a student
-- `DELETE /api/students/:id` — delete a student
+| Method | Endpoint |
+| --- | --- |
+| GET | `/api/health` |
+| GET, POST | `/api/students` |
+| PUT, DELETE | `/api/students/:id` |
 
-## Notes
-
-This is a learning project scaffold. Configure and test the C++ dependencies and local MySQL credentials for your machine before presenting or deploying it. The code has not been validated against your local database environment.
+Learning project; local MySQL configuration and integration testing are required before deployment.
